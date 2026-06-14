@@ -6,60 +6,71 @@ import { Footer } from '@/components/footer'
 import { motion } from 'framer-motion'
 import { Leaf, Droplet, Wind } from 'lucide-react'
 import { SampleLotModal } from '@/components/sample-lot-modal'
+import Image from 'next/image'
 
 const coffeeOrigins = [
   {
     name: 'Yirgacheffe',
     region: 'Southern Ethiopia',
+    image: '/coffee-yirgacheffe.png',
     altitude: '1,900-2,200m',
     flavor: ['Floral', 'Citrus', 'Jasmine'],
     process: 'Washed',
     harvest: 'October - December',
-    characteristics: 'Bright acidity, delicate floral notes, and tea-like body make Yirgacheffe the preferred origin for specialty roasters seeking complex, nuanced profiles.',
+    characteristics:
+      'Bright acidity, delicate floral notes, and tea-like body make Yirgacheffe the preferred origin for specialty roasters seeking complex, nuanced profiles.',
     tasting: 'Jasmine flowers, bergamot tea, crisp citrus finish',
     availability: 'Year-round',
   },
   {
     name: 'Sidamo',
     region: 'Arsi Region',
+    image: '/coffee-sidamo.png',
     altitude: '1,800-2,100m',
     flavor: ['Berries', 'Wine', 'Spice'],
     process: 'Washed',
     harvest: 'November - January',
-    characteristics: 'Rich, full-bodied cups with pronounced berry notes and subtle wine-like qualities. Exceptional complexity in filter preparation.',
+    characteristics:
+      'Rich, full-bodied cups with pronounced berry notes and subtle wine-like qualities. Exceptional complexity in filter preparation.',
     tasting: 'Blueberry, dried plum, clove spice, wine undertones',
     availability: 'Year-round',
   },
   {
     name: 'Guji',
     region: 'Eastern Highlands',
+    image: '/coffee-guji.png',
     altitude: '1,700-2,000m',
     flavor: ['Blueberry', 'Chocolate', 'Honey'],
     process: 'Natural',
     harvest: 'September - November',
-    characteristics: 'Natural process delivery creates deeper body with intense fruit sweetness. Perfect for those seeking bold, expressive profiles.',
+    characteristics:
+      'Natural process delivery creates deeper body with intense fruit sweetness. Perfect for those seeking bold, expressive profiles.',
     tasting: 'Blueberry jam, dark chocolate, honeyed sweetness',
     availability: 'Seasonal (Oct - Apr)',
   },
   {
     name: 'Limu',
     region: 'Southwest Region',
+    image: '/coffee-limu.png',
     altitude: '1,600-1,900m',
     flavor: ['Fruity', 'Nutty', 'Caramel'],
     process: 'Washed',
     harvest: 'October - December',
-    characteristics: 'Balanced acidity with smooth body. Notes of tropical fruit and roasted nuts provide excellent versatility across brewing methods.',
+    characteristics:
+      'Balanced acidity with smooth body. Notes of tropical fruit and roasted nuts provide excellent versatility across brewing methods.',
     tasting: 'Mango, hazelnut, caramel sweetness, smooth finish',
     availability: 'Year-round',
   },
   {
     name: 'Harrar',
     region: 'Eastern Plateau',
+    image: '/coffee-harrar.png',
     altitude: '1,500-1,800m',
     flavor: ['Dried Fruit', 'Wine', 'Jasmine'],
     process: 'Natural',
     harvest: 'September - October',
-    characteristics: 'Traditional natural processing yields distinctive wild, complex profile with pronounced fruity and floral characteristics.',
+    characteristics:
+      'Traditional natural processing yields distinctive wild, complex profile with pronounced fruity and floral characteristics.',
     tasting: 'Dried apricot, wine-like body, jasmine florals',
     availability: 'Seasonal (Sep - Mar)',
   },
@@ -119,7 +130,12 @@ export default function ProductsPage() {
                   className={index % 2 === 1 ? 'order-2' : 'order-1'}
                 >
                   <div className="relative h-64 md:h-96 rounded-lg overflow-hidden bg-gradient-to-br from-[#C9B59C]/10 to-[#2E7D32]/10 border border-[#C9B59C]/20 flex items-center justify-center">
-                    <div className="text-6xl md:text-9xl opacity-20">☕</div>
+                    <Image
+  src={origin.image}
+  alt={origin.name}
+  fill
+  className="object-cover"
+/>
                   </div>
                 </motion.div>
 

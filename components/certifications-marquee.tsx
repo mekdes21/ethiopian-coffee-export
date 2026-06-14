@@ -1,71 +1,80 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 
 const logos = [
-  { name: 'Organic Certified', color: '#2E7D32' },
-  { name: 'Fair Trade', color: '#C9B59C' },
-  { name: 'Rainforest Alliance', color: '#2E7D32' },
-  { name: 'Direct Trade', color: '#C9B59C' },
-  { name: 'Carbon Neutral', color: '#2E7D32' },
-  { name: 'Regenerative', color: '#C9B59C' },
+  { name: 'Organic Certified', image: '/certifications/organic.png' },
+  { name: 'Fair Trade', image: '/certifications/fairtrade.png' },
+  { name: 'Rainforest Alliance', image: '/certifications/rainforest.png' },
+  { name: 'Direct Trade', image: '/certifications/directtrade.png' },
+  { name: 'Carbon Neutral', image: '/certifications/carbon-neutral.png' },
+  { name: 'Regenerative', image: '/certifications/regenerative.png' },
 ]
 
 export function CertificationsMarquee() {
-  const marqueeVariants = {
-    animate: {
-      x: [0, -1200],
-      transition: {
-        duration: 40,
-        repeat: Infinity,
-        ease: 'linear',
-      },
-    },
-  }
-
   return (
-    <section className="py-12 md:py-16 bg-[#F9F8F6] border-y border-[#C9B59C]/10 overflow-hidden">
+    <section className="py-14 md:py-20 bg-[#F9F8F6] border-y border-[#C9B59C]/10 overflow-hidden">
+
       <div className="max-w-7xl mx-auto px-4 md:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-8 md:mb-12"
-        >
-          <p className="text-[#C9B59C] text-xs md:text-sm font-medium tracking-widest uppercase">
+
+        {/* Title */}
+        <div className="text-center mb-10 md:mb-14">
+          <p className="text-[#C9B59C] text-xs md:text-sm tracking-[0.3em] uppercase">
             Trusted Certifications
           </p>
-        </motion.div>
+        </div>
 
-        <div className="relative overflow-hidden">
+        {/* Marquee wrapper */}
+        <div className="relative flex overflow-hidden">
+
           <motion.div
-            variants={marqueeVariants}
-            animate="animate"
-            className="flex gap-4 md:gap-16"
+            className="flex gap-6 md:gap-10 min-w-max"
+            animate={{
+              x: ['0%', '-50%'],
+            }}
+            transition={{
+              duration: 30,
+              ease: 'linear',
+              repeat: Infinity,
+            }}
           >
+
             {[...logos, ...logos].map((logo, index) => (
               <div
                 key={index}
-                className="flex-shrink-0 flex items-center justify-center h-16 md:h-20 px-4 md:px-8 border border-[#C9B59C]/20 rounded-lg bg-[#EFE9E3]/50 backdrop-blur-sm"
+                className="group flex-shrink-0 w-40 md:w-48"
               >
-                <div className="flex flex-col items-center gap-1">
-                  <div
-                    className="w-3 md:w-4 h-3 md:h-4 rounded-full"
-                    style={{ backgroundColor: logo.color, opacity: 0.7 }}
-                  ></div>
-                  <span className="text-[#2D2520] text-xs font-medium tracking-wider whitespace-nowrap">
-                    {logo.name}
-                  </span>
+
+                {/* Card */}
+                <div className="rounded-2xl border border-[#C9B59C]/15 bg-white/60 backdrop-blur-md shadow-sm group-hover:shadow-md transition-all duration-300 overflow-hidden">
+
+                  {/* Image */}
+                  <div className="relative h-24 md:h-28 bg-white">
+                    <Image
+                      src={logo.image}
+                      alt={logo.name}
+                      fill
+                      className="object-contain p-4 group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+
+                  {/* Label */}
+                  <div className="px-3 py-3 text-center border-t border-[#C9B59C]/10">
+                    <span className="text-[#2D2520] text-xs font-medium tracking-wide">
+                      {logo.name}
+                    </span>
+                  </div>
+
                 </div>
+
               </div>
             ))}
+
           </motion.div>
 
-          {/* Gradient Overlays */}
-          <div className="absolute left-0 top-0 w-16 md:w-32 h-full bg-gradient-to-r from-[#F9F8F6] to-transparent pointer-events-none"></div>
-          <div className="absolute right-0 top-0 w-16 md:w-32 h-full bg-gradient-to-l from-[#F9F8F6] to-transparent pointer-events-none"></div>
         </div>
+
       </div>
     </section>
   )

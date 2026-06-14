@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, Variants } from 'framer-motion'
 import { Heart } from 'lucide-react'
 import Image from 'next/image'
 
@@ -59,7 +59,7 @@ export function ProductCatalog() {
     },
   }
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
@@ -102,11 +102,14 @@ export function ProductCatalog() {
             >
               <div className="relative overflow-hidden rounded-lg h-40 md:h-80 mb-3 md:mb-4 bg-[#EFE9E3]">
                 {/* Image with gradient overlay */}
-                <div className="relative w-full h-full bg-gradient-to-b from-[#C9B59C]/10 via-transparent to-[#F9F8F6] flex items-center justify-center">
-                  <div className="text-3xl md:text-6xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">
-                    ☕
-                  </div>
-                </div>
+<div className="relative w-full h-full">
+  <Image
+    src={variety.image}
+    alt={variety.name}
+    fill
+    className="object-cover group-hover:scale-105 transition-transform duration-500"
+  />
+</div>
 
                 {/* Overlay Content */}
                 <motion.div

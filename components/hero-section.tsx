@@ -2,99 +2,149 @@
 
 import { motion } from 'framer-motion'
 import { ArrowRight, Globe } from 'lucide-react'
+import { Variants } from 'framer-motion'
 
 export function HeroSection() {
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
+        staggerChildren: 0.15,
         delayChildren: 0.1,
       },
     },
   }
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 24 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+      transition: {
+        duration: 0.7,
+        ease: [0.16, 1, 0.3, 1],
+      },
     },
   }
 
   return (
-    <section className="min-h-screen bg-[#F9F8F6] overflow-hidden pt-32 pb-20">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="relative min-h-screen flex items-center bg-[#F9F8F6] overflow-hidden pt-32 pb-20">
+
+      {/* Soft background atmosphere */}
+      <div className="absolute inset-0">
+        <div className="absolute -top-40 -left-40 w-[500px] h-[500px] bg-[#C9B59C]/20 blur-3xl rounded-full" />
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#2E7D32]/10 blur-3xl rounded-full" />
+      </div>
+
+      <div className="relative max-w-7xl mx-auto px-6 w-full">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-center"
+          className="grid grid-cols-1 md:grid-cols-12 gap-12 items-center"
         >
-          {/* Left Content */}
-          <div className="col-span-1 md:col-span-6 space-y-12">
-            <motion.div variants={itemVariants} className="space-y-6">
-              <motion.p 
-                variants={itemVariants}
-                className="text-[#C9B59C] text-sm font-medium tracking-widest uppercase"
-              >
-                Premium Ethiopian Origin
-              </motion.p>
-              
-              <motion.h1 
-                variants={itemVariants}
-                className="font-playfair text-5xl md:text-7xl font-bold text-[#2D2520] leading-tight text-balance"
-              >
-                Premium Ethiopian Coffee Exported Worldwide
-              </motion.h1>
 
-              <motion.p 
-                variants={itemVariants}
-                className="font-cormorant text-xl text-[#6B6560] leading-relaxed max-w-lg"
-              >
-                Direct trade partnerships with international specialty roasters. Traceable origins, exceptional quality, and sustainable practices. From highland farms to your roastery.
-              </motion.p>
+          {/* LEFT */}
+          <div className="md:col-span-6 space-y-8">
+
+            <motion.div variants={itemVariants} className="space-y-5">
+
+              <div className="flex items-center gap-3">
+                <span className="w-10 h-[1px] bg-[#C9B59C]" />
+                <p className="text-[#C9B59C] text-xs tracking-[0.3em] uppercase">
+                  Ethiopian Specialty Coffee
+                </p>
+              </div>
+
+              <h1 className="font-playfair text-5xl md:text-6xl font-semibold text-[#2D2520] leading-[1.1]">
+                Exporting Ethiopia’s finest coffee to the world
+              </h1>
+
+              <p className="text-[#6B6560] text-lg leading-relaxed max-w-xl">
+                Direct trade relationships with global roasters. Fully traceable,
+                ethically sourced, and grown in Ethiopia’s high-altitude regions.
+              </p>
             </motion.div>
 
-            {/* CTAs */}
-            <motion.div 
-              variants={itemVariants}
-              className="flex items-center gap-6 pt-6"
-            >
-              <button className="bg-[#C9B59C] text-[#FFFFFF] px-8 py-4 font-medium hover:bg-[#B8A084] transition-all duration-300 flex items-center gap-2 group">
+            {/* CTA */}
+            <motion.div variants={itemVariants} className="flex flex-wrap gap-4 pt-2">
+
+              <button className="bg-[#C9B59C] text-white px-7 py-3.5 rounded-full font-medium flex items-center gap-2 hover:opacity-90 transition">
                 Request Export Quote
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4" />
               </button>
-              <button className="border border-[#C9B59C]/40 text-[#C9B59C] px-8 py-4 font-medium hover:border-[#C9B59C] hover:bg-[#C9B59C]/5 transition-all duration-300">
+
+              <button className="border border-[#C9B59C] text-[#2D2520] px-7 py-3.5 rounded-full font-medium hover:bg-[#C9B59C]/10 transition">
                 Explore Varieties
               </button>
+
             </motion.div>
+
+            {/* small stats */}
+            <motion.div variants={itemVariants} className="flex gap-10 pt-6">
+              <div>
+                <p className="text-2xl font-semibold text-[#2D2520]">40+</p>
+                <p className="text-xs text-[#6B6560] tracking-wide">Countries</p>
+              </div>
+              <div>
+                <p className="text-2xl font-semibold text-[#2D2520]">100%</p>
+                <p className="text-xs text-[#6B6560] tracking-wide">Traceable</p>
+              </div>
+              <div>
+                <p className="text-2xl font-semibold text-[#2D2520]">Direct</p>
+                <p className="text-xs text-[#6B6560] tracking-wide">Trade Model</p>
+              </div>
+            </motion.div>
+
           </div>
 
-          {/* Right Decorative Content */}
-          <motion.div 
+          {/* RIGHT */}
+          <motion.div
             variants={itemVariants}
-            className="col-span-1 md:col-span-6 relative h-80 md:h-96"
+            className="md:col-span-6 relative h-[420px]"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-[#C9B59C]/20 via-transparent to-[#2E7D32]/10 rounded-3xl backdrop-blur-md border border-[#C9B59C]/20 flex items-center justify-center">
-              <div className="text-center space-y-4">
-                <Globe className="w-24 h-24 text-[#C9B59C]/40 mx-auto" />
-                <p className="font-playfair text-3xl text-[#C9B59C] font-bold">40+</p>
-                <p className="text-[#6B6560] text-sm tracking-wide">Countries Served</p>
+
+            {/* Main card */}
+            <div className="absolute inset-0 rounded-3xl bg-white shadow-xl border border-[#C9B59C]/20 overflow-hidden">
+
+              {/* top visual */}
+              <div className="h-2/3 bg-gradient-to-br from-[#C9B59C]/20 to-[#2E7D32]/10 flex items-center justify-center">
+                      <img
+        src="/heroimage.png"
+        alt="Ethiopian Coffee"
+        className="w-full h-full object-cover"
+      />
               </div>
+
+              {/* bottom content */}
+              <div className="p-6">
+                <p className="text-[#C9B59C] text-xs tracking-widest uppercase">
+                  Global Reach
+                </p>
+                <p className="text-[#2D2520] font-semibold text-lg mt-1">
+                  Ethiopian Coffee Network
+                </p>
+                <p className="text-[#6B6560] text-sm mt-2">
+                  Connecting farmers directly with specialty roasters worldwide.
+                </p>
+              </div>
+
             </div>
-            
-            {/* Floating Badge */}
+
+            {/* floating card */}
             <motion.div
-              animate={{ y: [0, -20, 0] }}
+              animate={{ y: [0, -10, 0] }}
               transition={{ duration: 4, repeat: Infinity }}
-              className="absolute -top-6 right-10 bg-[#EFE9E3] border border-[#C9B59C]/30 rounded-lg px-6 py-3 backdrop-blur-sm"
+              className="absolute -top-6 right-6 bg-white border border-[#C9B59C]/30 shadow-md rounded-2xl px-4 py-3"
             >
-              <p className="text-[#C9B59C] font-medium text-sm">Direct Trade Origin Tracking</p>
+              <p className="text-xs text-[#C9B59C] tracking-wide">
+                Specialty Grade A
+              </p>
             </motion.div>
+
           </motion.div>
+
         </motion.div>
       </div>
     </section>

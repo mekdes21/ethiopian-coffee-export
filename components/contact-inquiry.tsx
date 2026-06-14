@@ -1,6 +1,6 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, Variants } from 'framer-motion'
 import { ArrowRight, Download } from 'lucide-react'
 import { useState } from 'react'
 import { submitInquiry } from '@/app/actions/inquiries'
@@ -71,7 +71,7 @@ export function ContactAndInquiry() {
     }
   }
 
-  const leftVariants = {
+  const leftVariants: Variants = {
     hidden: { opacity: 0, x: -30 },
     visible: {
       opacity: 1,
@@ -80,7 +80,7 @@ export function ContactAndInquiry() {
     },
   }
 
-  const rightVariants = {
+  const rightVariants: Variants = {
     hidden: { opacity: 0, x: 30 },
     visible: {
       opacity: 1,

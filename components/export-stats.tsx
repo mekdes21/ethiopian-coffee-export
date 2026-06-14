@@ -1,38 +1,48 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, Variants } from 'framer-motion'
 
 const stats = [
-  { number: '10,000+', label: 'Tons Exported Annually', icon: '📦' },
-  { number: '40+', label: 'Countries Served', icon: '🌍' },
-  { number: '500+', label: 'Roasters Partnered', icon: '☕' },
-  { number: '95%', label: 'Customer Satisfaction', icon: '⭐' },
+  { number: '10,000+', label: 'Tons Exported Annually' },
+  { number: '40+', label: 'Countries Served' },
+  { number: '500+', label: 'Roasters Partnered' },
+  { number: '95%', label: 'Customer Satisfaction' },
 ]
 
 export function ExportImpactStats() {
-  const containerVariants = {
+  const container = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
+        staggerChildren: 0.12,
       },
     },
   }
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
+  const item: Variants = {
+    hidden: { opacity: 0, y: 24 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+      transition: {
+        duration: 0.7,
+        ease: [0.16, 1, 0.3, 1],
+      },
     },
   }
 
   return (
-    <section className="py-32 bg-[#F9F8F6]">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-24 md:py-32 bg-[#F9F8F6] relative overflow-hidden">
+
+      {/* soft background glow */}
+      <div className="absolute inset-0">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-[#C9B59C]/10 blur-[120px] rounded-full" />
+      </div>
+
+      <div className="max-w-6xl mx-auto px-6 relative">
+
+        {/* HEADER */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -40,47 +50,52 @@ export function ExportImpactStats() {
           viewport={{ once: true }}
           className="text-center mb-20"
         >
-          <p className="text-[#C9B59C] text-sm font-medium tracking-widest uppercase mb-3">
+          <p className="text-[#C9B59C] text-xs tracking-[0.35em] uppercase">
             Global Impact
           </p>
-          <h2 className="font-playfair text-5xl font-bold text-[#2D2520] mb-4">
+
+          <h2 className="mt-4 font-playfair text-4xl md:text-5xl font-semibold text-[#2D2520]">
             Industry Leading Excellence
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#C9B59C] to-transparent mx-auto"></div>
+
+          <div className="w-24 h-[2px] bg-[#C9B59C]/60 mx-auto mt-6"></div>
         </motion.div>
 
+        {/* STATS */}
         <motion.div
-          variants={containerVariants}
+          variants={container}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10"
         >
           {stats.map((stat, index) => (
             <motion.div
               key={index}
-              variants={itemVariants}
-              className="group"
+              variants={item}
+              className="relative group"
             >
-              <div className="bg-gradient-to-br from-[#EFE9E3] to-[#F9F8F6] border border-[#C9B59C]/20 rounded-lg p-8 text-center hover:border-[#C9B59C]/40 transition-all duration-300 backdrop-blur-sm">
-                <div className="text-5xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                  {stat.icon}
-                </div>
-                <motion.h3
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  transition={{ delay: 0.3 }}
-                  className="font-playfair text-3xl md:text-4xl font-bold text-[#C9B59C] mb-2"
-                >
+
+              {/* vertical accent line */}
+              <div className="absolute left-0 top-0 h-full w-[1px] bg-[#C9B59C]/20 group-hover:bg-[#C9B59C]/50 transition" />
+
+              <div className="pl-6">
+
+                {/* number */}
+                <h3 className="font-playfair text-4xl md:text-5xl font-semibold text-[#2D2520] group-hover:text-[#C9B59C] transition">
                   {stat.number}
-                </motion.h3>
-                <p className="text-[#6B6560] font-cormorant text-lg tracking-wide">
+                </h3>
+
+                {/* label */}
+                <p className="mt-3 text-[#6B6560] text-sm tracking-wide leading-relaxed">
                   {stat.label}
                 </p>
+
               </div>
             </motion.div>
           ))}
         </motion.div>
+
       </div>
     </section>
   )
